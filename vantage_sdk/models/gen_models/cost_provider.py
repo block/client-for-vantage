@@ -58,6 +58,17 @@ class CostProvider(StrEnum):
     openrouter = 'openrouter'
     deepgram = 'deepgram'
     crusoe = 'crusoe'
+    sentry_billing = 'sentry_billing'
+    ramp = 'ramp'
+    dynatrace = 'dynatrace'
+    cockroachdb_cloud = 'cockroachdb_cloud'
+    telnyx = 'telnyx'
+    zilliz = 'zilliz'
+    heroku = 'heroku'
+    launchdarkly = 'launchdarkly'
+    gitlab = 'gitlab'
+    scaleway = 'scaleway'
+    applied_compute = 'applied_compute'
 
 
 class CostProviderModel(BaseModel):
