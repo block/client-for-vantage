@@ -18,6 +18,7 @@ class UpdateAsyncVirtualTagConfig(BaseModel):
     )
     key: Annotated[str | None, Field(description='The key of the VirtualTagConfig.')] = None
     overridable: Annotated[bool | None, Field(description='Whether the VirtualTagConfig can override a provider-supplied tag on a matching Cost.')] = None
+    backfill: Annotated[bool | None, Field(description="Whether to backfill historical costs for this update. Omit to use the account's automatic-backfill setting. True requests backfill only when the configuration changes, respecting eligibility, date ranges, retention, and provider month locks. False saves without requesting backfill; later refreshes or other backfills may still apply the configuration to unlocked historical costs. backfill_until controls the earliest eligible month, not whether backfill runs.")] = None
     backfill_until: Annotated[date_aliased | None, Field(description='The earliest month the VirtualTagConfig should be backfilled to.')] = None
     collapsed_tag_keys: Annotated[Sequence[update_async_virtual_tag_config_collapsed_tag_key.UpdateAsyncVirtualTagConfigCollapsedTagKey] | None, Field(description='Tag keys to collapse values for.')] = None
     values: Annotated[Sequence[update_async_virtual_tag_config_value.UpdateAsyncVirtualTagConfigValue] | None, Field(description='Values for the VirtualTagConfig, with match precedence determined by order in the list.')] = None

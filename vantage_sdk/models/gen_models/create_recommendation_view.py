@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field
 from collections.abc import Sequence
+from . import create_recommendation_view_tag
 
 
 class CreateRecommendationView(BaseModel):
@@ -16,11 +17,12 @@ class CreateRecommendationView(BaseModel):
     )
     title: Annotated[str, Field(description='The title of the RecommendationView.')]
     workspace_token: Annotated[str, Field(description='The Workspace to associate the RecommendationView with.')]
-    provider_ids: Annotated[Sequence[str] | None, Field(description='Filter by one or more providers (e.g. aws, gcp, azure, kubernetes, datadog).')] = None
-    billing_account_ids: Annotated[Sequence[str] | None, Field(description='Filter by billing account identifiers.')] = None
-    account_ids: Annotated[Sequence[str] | None, Field(description='Filter by cloud account identifiers.')] = None
-    regions: Annotated[Sequence[str] | None, Field(description='Filter by region slugs (e.g. us-east-1, eastus, asia-east1).')] = None
-    types: Annotated[Sequence[str] | None, Field(description='Filter by one or more recommendation type slugs.')] = None
+    tags: Annotated[Sequence[create_recommendation_view_tag.CreateRecommendationViewTag] | None, Field(description='Tag selections. Values within a key match any value; selections match together. Use an empty array to clear selections; null leaves selections unchanged on update. Non-null selections cannot be combined with tag_key or tag_value.')] = None
+    provider_ids: Annotated[Sequence[str] | None, Field(description='Filter by one or more providers (e.g. aws, gcp, azure, kubernetes, datadog). On update, omission preserves the filter; an empty array or null clears it.')] = None
+    billing_account_ids: Annotated[Sequence[str] | None, Field(description='Filter by billing account identifiers. On update, omission preserves the filter; an empty array or null clears it.')] = None
+    account_ids: Annotated[Sequence[str] | None, Field(description='Filter by cloud account identifiers. On update, omission preserves the filter; an empty array or null clears it.')] = None
+    regions: Annotated[Sequence[str] | None, Field(description='Filter by region slugs (e.g. us-east-1, eastus, asia-east1). On update, omission preserves the filter; an empty array or null clears it.')] = None
+    types: Annotated[Sequence[str] | None, Field(description='Filter by one or more recommendation type slugs. On update, omission preserves the filter; an empty array or null clears it.')] = None
     tag_key: Annotated[str | None, Field(description='Filter by tag key (must be used with tag_value).')] = None
     tag_value: Annotated[str | None, Field(description='Filter by tag value (requires tag_key).')] = None
     start_date: Annotated[str | None, Field(description='Filter recommendations created on/after this YYYY-MM-DD date.')] = None

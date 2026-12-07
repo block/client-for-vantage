@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field
 from collections.abc import Sequence
-from . import update_dashboard_date_bin, update_dashboard_date_interval, update_dashboard_widget
+from . import update_dashboard_date_bin, update_dashboard_date_interval, update_dashboard_widget1
 
 
 class UpdateDashboard(BaseModel):
@@ -15,11 +15,13 @@ class UpdateDashboard(BaseModel):
     model_config = ConfigDict(
         populate_by_name=True,
     )
+    filter: Annotated[str | None, Field(description='The filter query language to apply to the Dashboard. Additional documentation available at https://docs.vantage.sh/vql. The stored inline filter. Use vantage.* or tags.* fields in a single AND filter group with =, !=, IN, or NOT IN comparisons. LIKE and NOT LIKE are not supported. Omit to preserve the filter on update; send null or an empty string to clear it. Saved Filters take precedence when saved_filter_tokens is nonempty. Removing Saved Filters reactivates the stored inline filter.')] = None
     title: Annotated[str | None, Field(description='The title of the Dashboard.')] = None
-    widgets: Annotated[Sequence[update_dashboard_widget.UpdateDashboardWidget] | None, Field(description='The widgets to add to the Dashboard. Currently supports CostReport, ResourceReport, KubernetesEfficiencyReport, FinancialCommitmentReport, and RecommendationView.')] = None
+    widgets: Annotated[Sequence[update_dashboard_widget1.UpdateDashboardWidget] | None, Field(description='The complete replacement list of widgets for the Dashboard. Omit widgets or send null to preserve every existing widget. When provided, include every report-backed and free text widget to keep; an empty array removes all widgets. Report-backed widgets use widgetable_token. Free text widgets use widgetable_type set to free_text and require content.')] = None
     saved_filter_tokens: Annotated[Sequence[str] | None, Field(description='The tokens of the Saved Filters used in the Dashboard.')] = None
     date_bin: Annotated[update_dashboard_date_bin.UpdateDashboardDateBin | None, Field(description='Determines how to group costs in the Dashboard.')] = None
     date_interval: Annotated[update_dashboard_date_interval.UpdateDashboardDateInterval | None, Field(description="Determines the date range in the Dashboard. Incompatible with 'start_date' and 'end_date' parameters.")] = None
     start_date: Annotated[str | None, Field(description="The start date for the date range for costs in the Dashboard. ISO 8601 Formatted. Incompatible with 'date_interval' parameter.")] = None
     end_date: Annotated[str | None, Field(description="The end date for the date range for costs in the Dashboard. ISO 8601 Formatted. Incompatible with 'date_interval' parameter.")] = None
+    folder_token: Annotated[str | None, Field(description='The token of the Dashboard Folder to move the Dashboard to. Send null or an empty string to move the Dashboard to the root.')] = None
     workspace_token: Annotated[str | None, Field(description='The token of the Workspace the Dashboard belongs to. Required when updating widgets if the API token is associated with multiple Workspaces.')] = None

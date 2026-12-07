@@ -11,3 +11,4 @@ class RecommendationsByTypeTypeResourcesGetParametersQueryProviderId(StrEnum):
     azure = 'azure'
     kubernetes = 'kubernetes'
     datadog = 'datadog'
+    anthropic = 'anthropic'

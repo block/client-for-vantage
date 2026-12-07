@@ -11,12 +11,13 @@ class RecommendationsGetParametersQuery(BaseModel):
     model_config = ConfigDict(
         populate_by_name=True,
     )
+    tags: str | None = None
+    tag_key: str | None = None
+    tag_value: str | None = None
     provider_ids: Sequence[recommendations_get_parameters_query_provider_id.RecommendationsGetParametersQueryProviderId] | None = None
     billing_account_ids: Sequence[str] | None = None
     account_ids: Sequence[str] | None = None
     regions: Sequence[str] | None = None
-    tag_key: str | None = None
-    tag_value: str | None = None
     start_date: str | None = None
     end_date: str | None = None
     status: recommendations_get_parameters_query_status.RecommendationsGetParametersQueryStatus | None = None

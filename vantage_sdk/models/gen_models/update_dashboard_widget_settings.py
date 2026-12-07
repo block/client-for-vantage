@@ -2,8 +2,9 @@
 #   filename:  openapi_spec.json
 
 from __future__ import annotations
-from pydantic import BaseModel, ConfigDict
-from . import update_dashboard_widget_settings_display_type
+from typing import Annotated
+from pydantic import BaseModel, ConfigDict, Field
+from . import update_dashboard_widget_settings_display_type, update_dashboard_widget_settings_kpi_calculation, update_dashboard_widget_settings_kpi_type
 
 
 class UpdateDashboardWidgetSettings(BaseModel):
@@ -13,4 +14,8 @@ class UpdateDashboardWidgetSettings(BaseModel):
     model_config = ConfigDict(
         populate_by_name=True,
     )
-    display_type: update_dashboard_widget_settings_display_type.UpdateDashboardWidgetSettingsDisplayType
+    display_type: update_dashboard_widget_settings_display_type.UpdateDashboardWidgetSettingsDisplayType | None = None
+    kpi_calculation: Annotated[update_dashboard_widget_settings_kpi_calculation.UpdateDashboardWidgetSettingsKpiCalculation | None, Field(description='The aggregation used for standard KPI widgets. Custom calculation widgets use the operation defined by the referenced calculation.')] = None
+    kpi_type: update_dashboard_widget_settings_kpi_type.UpdateDashboardWidgetSettingsKpiType | None = None
+    kpi_custom_calculation_token: Annotated[str | None, Field(description='The token of a custom calculation assigned to the selected Cost Report. Omit to preserve the current selection.')] = None
+    kpi_usage_unit: str | None = None
