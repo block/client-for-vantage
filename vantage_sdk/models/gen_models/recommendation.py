@@ -18,7 +18,7 @@ class Recommendation(BaseModel):
     category: Annotated[str, Field(description='The category of the Recommendation.', examples=['ec2_compute_optimizer_recommender'])]
     workspace_token: Annotated[str, Field(description='The token for the Workspace the Recommendation is a part of.')]
     provider: Annotated[str, Field(description='The provider the Recommendation is for.')]
-    provider_account_id: Annotated[str | None, Field(description='The account ID of the provider. For Azure, this is the subscription ID.')]
+    provider_account_id: Annotated[str | None, Field(description='The account ID of the provider. For Azure, this is the subscription ID. For Anthropic, this is the Claude Enterprise organization ID.')]
     description: str
     documentation_url: Annotated[str | None, Field(description='A URL to related documentation if available.', examples=['https://handbook.vantage.sh/aws/services/s3-pricing/#intelligent-tiering'])]
     potential_savings: Annotated[str | None, Field(description="The monthly potential savings of the Recommendation, converted to the organization's selected currency.", examples=['100.00'])]
