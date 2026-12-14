@@ -15,6 +15,7 @@ class UpdateWorkspace(BaseModel):
         populate_by_name=True,
     )
     name: Annotated[str | None, Field(description='Name of the workspace.')] = None
-    enable_currency_conversion: Annotated[bool, Field(description='Enable currency conversion for the workspace.')] = True
+    include_current_day_costs: Annotated[bool | None, Field(description='Include partial current-day costs in cost reports. False also enforces a two-day delay for all cost report notifications in this workspace. Pass null to use the account setting.')] = None
+    enable_currency_conversion: Annotated[bool | None, Field(description='Enable currency conversion for the workspace.')] = True
     currency: Annotated[update_workspace_currency.UpdateWorkspaceCurrency | None, Field(description='Currency code for the workspace.')] = None
     exchange_rate_date: Annotated[update_workspace_exchange_rate_date.UpdateWorkspaceExchangeRateDate, Field(description='The date to use for currency conversion.')] = update_workspace_exchange_rate_date.UpdateWorkspaceExchangeRateDate.daily_rate

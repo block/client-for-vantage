@@ -18,4 +18,3 @@ class CreateTwilioIntegration(BaseModel):
     account_sid: Annotated[str, Field(description='Twilio account SID.')]
     friendly_account_name: Annotated[str, Field(description='Name for this Twilio account in Vantage.')]
     description: Annotated[str, Field(description='Description of the integration.')]
-    is_oauth: Annotated[bool | None, Field(description='When true, api_key and api_secret are an OAuth client id and secret.')] = None

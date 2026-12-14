@@ -2,7 +2,8 @@
 #   filename:  openapi_spec.json
 
 from __future__ import annotations
-from pydantic import BaseModel, ConfigDict
+from typing import Annotated
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class CostReportsGetParametersQuery(BaseModel):
@@ -10,7 +11,7 @@ class CostReportsGetParametersQuery(BaseModel):
         populate_by_name=True,
     )
     page: int | None = None
-    limit: int | None = None
+    limit: Annotated[int | None, Field(ge=1)] = None
     folder_token: str | None = None
     q: str | None = None
     workspace_token: str | None = None

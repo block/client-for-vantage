@@ -18,14 +18,21 @@ class BillingRule(BaseModel):
     type: Annotated[str, Field(description='The type of the BillingRule.', examples=['credit'])]
     start_date: Annotated[str | None, Field(description='The start date of the BillingRule.', examples=['2024-06-28T00:00:00Z'])] = None
     end_date: Annotated[str | None, Field(description='The end date of the BillingRule.', examples=['2024-06-28T00:00:00Z'])] = None
-    apply_to_all: Annotated[bool | None, Field(description='Whether the BillingRule applies to all future managed accounts.', examples=[True])]
+    apply_to_all: Annotated[bool | None, Field(description="Whether the BillingRule applies to all future managed accounts. False when the rule applies to this account's own costs.", examples=[True])]
     created_by_token: Annotated[str, Field(description='The token of the Creator of the BillingRule.', examples=['usr_1234'])]
     created_at: Annotated[str, Field(description='The date and time, in UTC, the BillingRule was created. ISO 8601 Formatted.', examples=['2024-06-28T00:00:00Z'])]
     service: Annotated[str | None, Field(description='The service for the BillingRule (Charge).', examples=['AWS Cloudfront'])] = None
-    category: Annotated[str | None, Field(description='The category for the BillingRule (Charge).', examples=['MSP Fee'])] = None
+    category: Annotated[str | None, Field(description='The category for the BillingRule (Charge).', examples=['Support Fee'])] = None
     percentage: Annotated[str | None, Field(description='The percentage of the cost shown for the BillingRule (Adjustment).', examples=['75.0'])] = None
+    provider: Annotated[str | None, Field(description='The provider an adjustment is limited to, for example aws, azure, azure_csp, or mongo. Empty when the adjustment includes every provider.', examples=['aws'])] = None
     charge_type: Annotated[str | None, Field(description='The charge type for the BillingRule.', examples=['RIFee'])] = None
     sub_category: Annotated[str | None, Field(description='The subcategory for the BillingRule (Charge).', examples=['One-time'])] = None
     start_period: Annotated[str | None, Field(description='The start period for the BillingRule (Charge).', examples=['2024-05-01'])] = None
     amount: Annotated[str | None, Field(description='The amount for the BillingRule (Charge).', examples=['5000.25'])] = None
     sql_query: Annotated[str | None, Field(description='The SQL query for the BillingRule (Custom).', examples=['UPDATE costs SET costs.amount = costs.amount * 0.95'])] = None
+    schema_: Annotated[str | None, Field(alias='schema', description='The dataset for a custom SQL BillingRule. costs is Vantage cost data. aws is the raw AWS Cost and Usage Report.', examples=['costs'])] = None
+    include_credits: Annotated[bool | None, Field(description='Whether a monthly insert rule includes credits in the costs it reads. Defaults to true. Only monthly insert rules use this setting.', examples=[True])] = None
+    include_discounts: Annotated[bool | None, Field(description='Whether a monthly insert rule includes discounts in the costs it reads. Defaults to true. Only monthly insert rules use this setting.', examples=[True])] = None
+    include_refunds: Annotated[bool | None, Field(description='Whether a monthly insert rule includes refunds in the costs it reads. Defaults to true. Only monthly insert rules use this setting.', examples=[True])] = None
+    include_tax: Annotated[bool | None, Field(description='Whether a monthly insert rule includes taxes in the costs it reads. Defaults to true. Only monthly insert rules use this setting.', examples=[True])] = None
+    amortize: Annotated[bool | None, Field(description='Whether a monthly insert rule amortizes the costs it reads. Defaults to false. Only monthly insert rules use this setting.', examples=[False])] = None

@@ -15,6 +15,7 @@ class CreateWorkspace(BaseModel):
         populate_by_name=True,
     )
     name: Annotated[str, Field(description='Name of the workspace.')]
+    include_current_day_costs: Annotated[bool | None, Field(description='Include partial current-day costs in cost reports.')] = None
     enable_currency_conversion: Annotated[bool, Field(description='Enable currency conversion for the workspace.')] = True
     currency: Annotated[str | None, Field(description='Currency code for the workspace.')] = None
     exchange_rate_date: Annotated[create_workspace_exchange_rate_date.CreateWorkspaceExchangeRateDate, Field(description='The date to use for currency conversion.')] = create_workspace_exchange_rate_date.CreateWorkspaceExchangeRateDate.daily_rate
