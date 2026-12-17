@@ -25,6 +25,8 @@ jobs:
       - name: Install just
         # v4
         uses: extractions/setup-just@v4.0.0
+        with:
+          just-version: "1.59.0"
 
       - name: Fetch latest spec and regenerate models
         run: just regenerate-models

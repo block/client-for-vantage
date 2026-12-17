@@ -36,7 +36,7 @@ jobs:
         uses: astral-sh/setup-uv@v6.8.0
         with:
           version: "latest"
-          enable-cache: true
+          enable-cache: false
 
       - name: Install Python
         run: uv python install 3.12
@@ -51,4 +51,4 @@ jobs:
           gh release upload ${{ needs.release-please.outputs.tag_name }} dist/*
 
       - name: Publish package to PyPI
-        uses: pypa/gh-action-pypi-publish@v1.13.0
+        uses: pypa/gh-action-pypi-publish@v1.14.3
