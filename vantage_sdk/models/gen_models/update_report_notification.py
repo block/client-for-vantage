@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field
 from collections.abc import Sequence
+from . import update_report_notification_cost_cutoff, update_report_notification_day_of_week
 
 
 class UpdateReportNotification(BaseModel):
@@ -21,3 +22,5 @@ class UpdateReportNotification(BaseModel):
     recipient_channels: Annotated[Sequence[str] | None, Field(description='The Slack or Microsoft Teams channels that receive the notification.')] = None
     frequency: Annotated[str | None, Field(description='The frequency the ReportNotification is sent. Possible values: daily, weekly, monthly.')] = None
     change: Annotated[str | None, Field(description='The type of change the ReportNotification is tracking. Possible values: percentage, dollars.')] = None
+    day_of_week: Annotated[update_report_notification_day_of_week.UpdateReportNotificationDayOfWeek | None, Field(description='Send day for weekly notifications, from Sunday (0) through Saturday (6).')] = None
+    cost_cutoff: Annotated[update_report_notification_cost_cutoff.UpdateReportNotificationCostCutoff | None, Field(description='Choose two_day_delay or include partial costs with current_day when the workspace allows them.')] = None

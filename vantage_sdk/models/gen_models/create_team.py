@@ -17,7 +17,7 @@ class CreateTeam(BaseModel):
     )
     name: Annotated[str, Field(description='The name of the Team.')]
     description: Annotated[str | None, Field(description='The description of the Team.')] = None
-    workspace_tokens: Annotated[Sequence[str] | None, Field(description='The Workspace tokens to associate to the Team.')] = None
+    workspace_tokens: Annotated[Sequence[str] | None, Field(description="Replaces the Team's Workspace associations. New associations default to editor; retained Workspaces keep their existing roles. Omit to leave unchanged. Sending null or an empty array removes all Workspace associations. Use /teams/{team_token}/workspaces to set the Team's role in a Workspace or to change a single Workspace association.")] = None
     user_tokens: Annotated[Sequence[str] | None, Field(description='The User tokens to associate to the Team.')] = None
     user_emails: Annotated[Sequence[str] | None, Field(description='The User emails to associate to the Team.')] = None
     role: Annotated[create_team_role.CreateTeamRole | None, Field(description="The role to assign to the provided Users. Defaults to 'editor' which has editor permissions.")] = None

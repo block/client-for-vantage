@@ -163,7 +163,6 @@ class UpdateWorkspaceCurrency(StrEnum):
     USD = 'USD'
     UYU = 'UYU'
     UZS = 'UZS'
-    VEF = 'VEF'
     VND = 'VND'
     VUV = 'VUV'
     WST = 'WST'
