@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field
 from collections.abc import Sequence
-from . import report_notification_change, report_notification_frequency
+from . import report_notification_change, report_notification_cost_cutoff, report_notification_frequency
 
 
 class ReportNotification(BaseModel):
@@ -22,4 +22,6 @@ class ReportNotification(BaseModel):
     recipient_emails: Annotated[Sequence[str], Field(description='The email addresses that receive the notification, including organization users, SSO-domain addresses, and approved third-party addresses.')]
     recipient_channels: Annotated[Sequence[str], Field(description='The Slack or Microsoft Teams channels that receive the notification.')]
     frequency: Annotated[report_notification_frequency.ReportNotificationFrequency, Field(description='The frequency the ReportNotification is sent.', examples=['weekly'])]
+    day_of_week: Annotated[int | None, Field(description='Send day for weekly notifications, from Sunday (0) through Saturday (6).', examples=[1])] = None
+    cost_cutoff: Annotated[report_notification_cost_cutoff.ReportNotificationCostCutoff, Field(description='The selected cost cutoff. The workspace enforces a two-day delay when current-day costs are disabled.', examples=['two_day_delay'])]
     change: Annotated[report_notification_change.ReportNotificationChange, Field(description='The type of change the ReportNotification is tracking.', examples=['percentage'])]

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field
 from collections.abc import Sequence
+from . import recommendation_view_tag_filter
 
 
 class RecommendationView(BaseModel):
@@ -24,8 +25,9 @@ class RecommendationView(BaseModel):
     account_ids: Annotated[Sequence[str] | None, Field(description='Filter by cloud account identifiers.')] = None
     regions: Annotated[Sequence[str] | None, Field(description='Filter by region slugs (e.g. us-east-1, eastus, asia-east1).')] = None
     types: Annotated[Sequence[str] | None, Field(description='Filter by one or more recommendation type slugs.')] = None
-    tag_key: Annotated[str | None, Field(description='Filter by tag key (must be used with tag_value).', examples=['environment'])] = None
-    tag_value: Annotated[str | None, Field(description='Filter by tag value (requires tag_key).', examples=['production'])] = None
+    tags: Annotated[Sequence[recommendation_view_tag_filter.RecommendationViewTagFilter], Field(description='Complete tag selections. Values within each key match any value; selections match together. Use tags without tag_key or tag_value in requests.')]
+    tag_key: Annotated[str | None, Field(description='Legacy tag key for the first selection. For complete selections, use tags. Do not combine these formats in requests.', examples=['environment'])] = None
+    tag_value: Annotated[str | None, Field(description='Legacy first value of the first selection. For complete selections, use tags. Do not combine these formats in requests.', examples=['production'])] = None
     min_savings: Annotated[float | None, Field(description='Filter recommendations with at least this amount of potential savings.', examples=[100.5])] = None
     created_at: Annotated[str | None, Field(description='The date and time, in UTC, the view was created. ISO 8601 Formatted.', examples=['2023-08-04T00:00:00Z'])] = None
     created_by: Annotated[str | None, Field(description='The token for the Creator of this RecommendationView.')] = None

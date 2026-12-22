@@ -4,12 +4,12 @@
 from __future__ import annotations
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field
-from . import create_billing_rule_type
+from . import create_billing_rule_provider, create_billing_rule_schema, create_billing_rule_type
 
 
 class CreateBillingRule(BaseModel):
     """
-    Create a BillingRule.
+    Create a BillingRule. MSP rules apply to managed accounts. Rules on any other account apply to that account's own costs. Managed accounts cannot manage billing rules. Requires the Owner, Integration Owner, or Manager role.
     """
     model_config = ConfigDict(
         populate_by_name=True,
@@ -19,11 +19,18 @@ class CreateBillingRule(BaseModel):
     start_period: Annotated[str | None, Field(description='The start period of the BillingRule. DEPRECATED: use start_date instead.')] = None
     start_date: Annotated[str | None, Field(description='The start date of the BillingRule. ISO 8601 formatted.')] = None
     end_date: Annotated[str | None, Field(description='The end date of the BillingRule. ISO 8601 formatted.')] = None
-    apply_to_all: Annotated[bool | None, Field(description='Determines if the BillingRule applies to all current and future managed accounts.')] = None
+    apply_to_all: Annotated[bool | None, Field(description="Whether the BillingRule applies to all current and future managed accounts. Has no effect when the rule applies to this account's own costs.")] = None
     charge_type: Annotated[str | None, Field(description='The charge type of the BillingRule. Required for Exclusion rules.')] = None
     percentage: Annotated[float | None, Field(description='The percentage of the cost shown. Required for Adjustment rules. Example value: 75.0')] = None
+    provider: Annotated[create_billing_rule_provider.CreateBillingRuleProvider | None, Field(description='Limits an adjustment to costs from one provider. Use the provider key, for example aws, azure, azure_csp, or mongo. Omit it to include every provider. Send an empty string when updating to remove the limit.')] = None
     service: Annotated[str | None, Field(description='The service of the BillingRule. Required for Charge and Credit rules.')] = None
     category: Annotated[str | None, Field(description='The category of the BillingRule. Required for Charge and Credit rules.')] = None
     sub_category: Annotated[str | None, Field(description='The subcategory of the BillingRule. Required for Charge and Credit rules.')] = None
     amount: Annotated[float | None, Field(description='The amount for the BillingRule. Required for Charge and Credit rules. Example value: 300')] = None
     sql_query: Annotated[str | None, Field(description='The SQL query for the BillingRule. Required for Custom rules. Example value: UPDATE costs SET costs.amount = costs.amount * 0.95')] = None
+    schema_: Annotated[create_billing_rule_schema.CreateBillingRuleSchema | None, Field(alias='schema', description='The dataset for a custom SQL rule. Use costs for Vantage cost data or aws for the raw AWS Cost and Usage Report. When omitted on create, the dataset is taken from the SQL. When a SQL query is updated without a dataset, the table in the query selects it. Inserts are supported for costs only.')] = None
+    include_credits: Annotated[bool | None, Field(description='Whether a monthly insert rule includes credits in the costs it reads. Defaults to true. Only monthly insert rules use this setting.')] = None
+    include_discounts: Annotated[bool | None, Field(description='Whether a monthly insert rule includes discounts in the costs it reads. Defaults to true. Only monthly insert rules use this setting.')] = None
+    include_refunds: Annotated[bool | None, Field(description='Whether a monthly insert rule includes refunds in the costs it reads. Defaults to true. Only monthly insert rules use this setting.')] = None
+    include_tax: Annotated[bool | None, Field(description='Whether a monthly insert rule includes taxes in the costs it reads. Defaults to true. Only monthly insert rules use this setting.')] = None
+    amortize: Annotated[bool | None, Field(description='Whether a monthly insert rule amortizes the costs it reads. Defaults to false. Only monthly insert rules use this setting.')] = None

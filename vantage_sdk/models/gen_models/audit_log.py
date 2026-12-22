@@ -20,7 +20,7 @@ class AuditLog(BaseModel):
     object_title: Annotated[str | None, Field(description='The title of the audited object.', examples=['Production Cost Report'])]
     event: Annotated[str, Field(description='The event type of the audit log.', examples=['record_created'])]
     source: Annotated[str, Field(description='The source of the action (console, api, developer).', examples=['console'])]
-    user: Annotated[str | None, Field(description='The name of the user who performed the action.')] = None
+    user: Annotated[str | None, Field(description='The name of the user or team that performed the action.')] = None
     workspace_title: Annotated[str | None, Field(description='The name of the workspace associated with the audit log.')] = None
     workspace_token: Annotated[str | None, Field(description='The token of the workspace associated with the audit log.', examples=['wrkspc_1234567890abcdef'])] = None
     created_at: Annotated[str, Field(description='The date and time, in UTC, the audit log was created. ISO 8601 Formatted.', examples=['2021-07-09T00:00:00Z'])]

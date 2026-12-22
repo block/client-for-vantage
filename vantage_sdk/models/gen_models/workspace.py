@@ -16,6 +16,7 @@ class Workspace(BaseModel):
     token: str
     name: Annotated[str, Field(description='The name of the Workspace.', examples=['Acme Corp.'])]
     created_at: Annotated[str, Field(description='The date and time, in UTC, the Workspace was created. ISO 8601 Formatted.', examples=['2023-08-04T00:00:00Z'])]
+    include_current_day_costs: Annotated[bool, Field(description='Whether cost reports include partial current-day costs. When disabled, all cost report notifications in the workspace use a two-day delay.')]
     enable_currency_conversion: Annotated[bool, Field(description='Whether or not currency conversion is enabled for the Workspace.')]
     currency: Annotated[str, Field(description='The currency code for the Workspace that will be used for currency conversion.', examples=['USD'])]
     exchange_rate_date: Annotated[str, Field(description='The exchange rate date that will be used to convert currency for your cost data.')]

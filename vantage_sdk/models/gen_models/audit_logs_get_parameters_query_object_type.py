@@ -11,3 +11,4 @@ class AuditLogsGetParametersQueryObjectType(StrEnum):
     recommendation_commitment = 'recommendation_commitment'
     segment = 'segment'
     access_policy = 'access_policy'
+    custom_calculation = 'custom_calculation'

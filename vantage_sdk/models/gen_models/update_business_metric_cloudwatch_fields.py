@@ -21,4 +21,4 @@ class UpdateBusinessMetricCloudwatchFields(BaseModel):
     namespace: str | None = None
     metric_name: str | None = None
     label_dimension: str | None = None
-    dimensions: Sequence[update_business_metric_cloudwatch_fields_dimension.UpdateBusinessMetricCloudwatchFieldsDimension] | None = None
+    dimensions: Annotated[Sequence[update_business_metric_cloudwatch_fields_dimension.UpdateBusinessMetricCloudwatchFieldsDimension] | None, Field(description='Each dimension needs a name and a value.')] = None

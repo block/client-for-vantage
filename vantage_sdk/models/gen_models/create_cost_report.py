@@ -17,6 +17,7 @@ class CreateCostReport(BaseModel):
     )
     title: Annotated[str, Field(description='The title of the CostReport.')]
     workspace_token: Annotated[str | None, Field(description="The token of the Workspace to add the Cost Report to. Ignored if 'folder_token' is set. Required if the API token is associated with multiple Workspaces.")] = None
+    custom_calculation_tokens: Annotated[Sequence[str] | None, Field(description='The CustomCalculation tokens to attach to the new CostReport. Omission, null, or an empty array creates a report without attachments.')] = None
     groupings: Annotated[str | None, Field(description='Grouping values for aggregating costs on the report. Valid groupings: account_id, billing_account_id, charge_type, cost_category, cost_subcategory, provider, region, resource_id, service, tagged, usage_unit, tag:<tag_value>. If providing multiple groupings, join as comma separated values: groupings=provider,service,region')] = None
     filter: Annotated[str | None, Field(description='The filter query language to apply to the CostReport. Additional documentation available at https://docs.vantage.sh/vql.')] = None
     saved_filter_tokens: Annotated[Sequence[str] | None, Field(description='The tokens of the SavedFilters to apply to the CostReport.')] = None

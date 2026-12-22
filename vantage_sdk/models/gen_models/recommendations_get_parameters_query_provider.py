@@ -11,3 +11,5 @@ class RecommendationsGetParametersQueryProvider(StrEnum):
     azure = 'azure'
     kubernetes = 'kubernetes'
     datadog = 'datadog'
+    anthropic = 'anthropic'
+    cursor = 'cursor'
